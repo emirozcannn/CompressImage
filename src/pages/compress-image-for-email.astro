@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageCompressor from '../components/ImageCompressor.astro';
+
+const faqItems = [
+  {
+    question: 'What image size is good for email?',
+    answer: 'Under 800KB per image is a safe target for most email clients and attachment limits.',
+  },
+  {
+    question: 'Can I compress several images at once?',
+    answer: 'Yes. You can process up to 5 files per batch.',
+  },
+  {
+    question: 'Are email images uploaded to a server?',
+    answer: 'No. Files are processed locally in your browser. They are not uploaded or stored.',
+  },
+];
+---
+
+<Layout
+  title="Compress Image for Email - Reduce Attachment Size Fast"
+  description="Compress images for email attachments. Keep files near 800KB for Gmail, Outlook, and mobile email delivery."
+  faqItems={faqItems}
+>
+  <div class="container">
+
+    <section class="page-hero">
+      <h1>Compress Images for Email</h1>
+      <p class="lead">
+        Shrink photos to email-friendly sizes so they send faster
+        and avoid common attachment limit issues.
+      </p>
+    </section>
+
+    <ImageCompressor
+      preset={{
+        targetKB: 800,
+        label: 'Target: under 800KB (email optimized)',
+        note: 'Ideal for email attachments on Gmail, Outlook, and Apple Mail'
+      }}
+    />
+
+    <section class="section">
+      <p class="section-title">Email attachment size guide</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">Gmail</span>
+          <div class="step-content">
+            <h3>25MB total attachment limit</h3>
+            <p>Gmail allows 25MB total, but smaller image attachments are faster and more reliable.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">Outlook</span>
+          <div class="step-content">
+            <h3>20MB attachment limit</h3>
+            <p>Outlook and Exchange often cap attachments at 20MB. Smaller files reduce send failures.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">Mobile</span>
+          <div class="step-content">
+            <h3>Small images = faster emails</h3>
+            <p>Compressed images load faster in mobile inboxes and use less data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <p class="section-title">FAQ</p>
+      <div class="faq-item">
+        <p class="faq-q">What size should images be for email?</p>
+        <p class="faq-a">Under 800KB per image is a practical default for most email use cases.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I batch compress multiple photos for one email?</p>
+        <p class="faq-a">Yes. Upload up to 5 images at once, then use Download all files.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Will compressed images look bad when recipients open them?</p>
+        <p class="faq-a">In most cases, no. Balanced mode keeps email images clear while reducing file size.</p>
+      </div>
+    </section>
+
+    <div class="back-link-row">
+      <a href="/" class="uc-link" style="display:inline-flex;width:auto;">← Back to Image Compressor</a>
+    </div>
+
+  </div>
+</Layout>
+
+<style>
+.back-link-row { margin: 2rem 0; }
+</style>

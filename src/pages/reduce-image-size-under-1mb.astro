@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageCompressor from '../components/ImageCompressor.astro';
+
+const faqItems = [
+  {
+    question: 'Can this reliably get files under 1MB?',
+    answer: 'Yes. The tool prioritizes the 1MB target and adjusts quality and dimensions as needed.',
+  },
+  {
+    question: 'What if my file is already under 1MB?',
+    answer: 'It may still be optimized, but reduction can be small if the image is already compressed.',
+  },
+  {
+    question: 'Are files uploaded to compress them?',
+    answer: 'No. Files are processed locally in your browser. They are not uploaded or stored.',
+  },
+];
+---
+
+<Layout
+  title="Reduce Image Size Under 1MB - Online Image Compressor"
+  description="Compress images to under 1MB for upload forms and profile photos. Fast local browser compression with no upload."
+  faqItems={faqItems}
+>
+  <div class="container">
+
+    <section class="page-hero">
+      <h1>Reduce Image Size Under 1MB</h1>
+      <p class="lead">
+        Reduce image files below 1MB for upload limits.
+        Useful for forms, avatars, and document portals.
+      </p>
+    </section>
+
+    <ImageCompressor
+      preset={{
+        targetKB: 1000,
+        label: 'Target: under 1MB (1024 KB)',
+      }}
+    />
+
+    <section class="section">
+      <p class="section-title">When do you need images under 1MB?</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Online forms and government portals</h3>
+            <p>Many forms enforce 1MB upload limits for photos and scanned documents.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Profile pictures and avatars</h3>
+            <p>Common profile upload limits are often around 1MB or lower.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Blog and CMS uploads</h3>
+            <p>Smaller media files improve page speed and content publishing workflow.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Email attachments</h3>
+            <p>Smaller image attachments are easier to send and open across devices.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <p class="section-title">FAQ</p>
+      <div class="faq-item">
+        <p class="faq-q">Will the image still look good at under 1MB?</p>
+        <p class="faq-a">Usually yes. 1MB is enough for clear on-screen quality in most cases.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What if my image is already under 1MB?</p>
+        <p class="faq-a">It can still be optimized, but the size difference may be small.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What about very large images (e.g., 20MB RAW photos)?</p>
+        <p class="faq-a">This tool accepts up to 10MB per file. Export large RAW files to JPEG first if needed.</p>
+      </div>
+    </section>
+
+    <div class="back-link-row">
+      <a href="/" class="uc-link" style="display:inline-flex;width:auto;">← Back to Image Compressor</a>
+    </div>
+
+  </div>
+</Layout>
+
+<style>
+.back-link-row { margin: 2rem 0; }
+</style>

@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageCompressor from '../components/ImageCompressor.astro';
+
+const faqItems = [
+  {
+    question: 'Are my images uploaded?',
+    answer: 'No. Files are processed locally in your browser. They are not uploaded or stored.',
+  },
+  {
+    question: 'Which formats are supported?',
+    answer: 'Input formats: JPEG, PNG, and WebP. Output format is chosen to preserve quality and transparency when possible.',
+  },
+  {
+    question: 'What are the limits?',
+    answer: 'Up to 5 files per batch and up to 10MB per file.',
+  },
+];
+---
+
+<Layout
+  title="Compress Image Online - Free JPEG, PNG, WebP Compressor"
+  description="Compress images in your browser with no upload. Reduce JPEG, PNG, and WebP file size fast while keeping quality."
+  faqItems={faqItems}
+>
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="home-hero">
+      <h1>Compress Image Online</h1>
+      <p class="lead">
+        Compress JPEG, PNG, and WebP files directly in your browser.
+        No upload, no signup, no server processing.
+      </p>
+
+      <div class="badge-row">
+        <span class="badge badge--green">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+            <path d="M5.5 1L6.5 3.5H9L7 5l.75 2.5L5.5 6 3.25 7.5 4 5 2 3.5h2.5L5.5 1z" fill="currentColor"/>
+          </svg>
+          100% Free
+        </span>
+        <span class="badge badge--green">No Upload</span>
+        <span class="badge badge--green">No Account</span>
+        <span class="badge">JPEG · PNG · WebP</span>
+        <span class="badge">Max 5 files per batch</span>
+        <span class="badge">Max 10MB per file</span>
+      </div>
+    </section>
+
+    <!-- Compressor -->
+    <ImageCompressor preset={{ quality: 0.82 }} />
+
+    <!-- Features -->
+    <section class="features" aria-label="Features">
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2L10.5 5.5H14L11 7.75l1 3.25L9 9.25l-3 1.75 1-3.25L4 5.5h3.5L9 2z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>100% Free, Forever</h3>
+        <p>No subscriptions, no watermarks, no hidden limits. Compress as many images as you need.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1.5L3 4v4.75C3 12 5.5 14.75 9 16c3.5-.75 6-3 6-7.25V4L9 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M6 9l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Your Files Stay Private</h3>
+        <p>Everything happens in your browser. Your images never touch our servers — or anyone else's.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M9 5v4l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Instant Results</h3>
+        <p>Modern browsers are fast. Get compressed files in seconds without any queue or wait.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="3" width="14" height="12" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M6 7.5h6M6 10.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Batch Processing</h3>
+        <p>Compress up to 5 images at once and download each file quickly.</p>
+      </div>
+    </section>
+
+    <!-- Use-case links -->
+    <section class="use-cases" aria-label="Specific compression tools">
+      <h2>Tools for Every Use Case</h2>
+      <div class="uc-grid">
+        <a href="/compress-image-for-whatsapp" class="uc-link">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5A6.5 6.5 0 1 1 3.5 12L1.5 14l1.75-4A6.5 6.5 0 0 1 8 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          Compress for WhatsApp
+        </a>
+        <a href="/reduce-image-size-under-1mb" class="uc-link">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2v9M4.5 8l3.5 3.5L11.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 13.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Reduce Size Under 1MB
+        </a>
+        <a href="/reduce-image-size-under-500kb" class="uc-link">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2v9M4.5 8l3.5 3.5L11.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 13.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Reduce Size Under 500KB
+        </a>
+        <a href="/compress-image-for-email" class="uc-link">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M1.5 5.5l6.5 4 6.5-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Compress for Email
+        </a>
+        <a href="/compress-jpg-under-200kb" class="uc-link">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M2 6h12M6 6v8" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          Compress JPG Under 200KB
+        </a>
+        <a href="/compress-image-without-uploading" class="uc-link">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5L3.5 3.5v3.75C3.5 10.25 5.5 12.5 8 13.5c2.5-1 4.5-3.25 4.5-6.25V3.5L8 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          Compress Without Uploading
+        </a>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" aria-label="How it works">
+      <p class="section-title">How it works</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div class="step-content">
+            <h3>Drop or select your images</h3>
+            <p>Drag images onto the upload area or click to browse. Supports JPEG, PNG, and WebP up to 10MB each.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div class="step-content">
+            <h3>Browser compresses instantly</h3>
+            <p>Your images are processed using the browser's Canvas API. Nothing is sent to any server — ever.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div class="step-content">
+            <h3>Download the compressed files</h3>
+            <p>Review saved size and download one file or use Download all files.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" aria-label="Frequently asked questions">
+      <p class="section-title">FAQ</p>
+      <div class="faq-item">
+        <p class="faq-q">Are my images really never uploaded?</p>
+        <p class="faq-a">Yes. Files are processed locally in your browser. They are not uploaded or stored.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What formats are supported?</p>
+        <p class="faq-a">Upload JPEG, PNG, and WebP. JPEG stays JPEG. WebP stays WebP when supported. Transparent PNG/WebP keeps transparency when possible.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What are the usage limits?</p>
+        <p class="faq-a">You can compress up to 5 files per batch and up to 10MB per file, with a daily limit of 30 compression runs per browser.</p>
+      </div>
+    </section>
+
+  </div>
+</Layout>

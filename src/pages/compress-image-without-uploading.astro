@@ -1,0 +1,230 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageCompressor from '../components/ImageCompressor.astro';
+
+const faqItems = [
+  {
+    question: 'How can I verify no upload happens?',
+    answer: 'Open browser Developer Tools and watch the Network tab while compressing. There are no upload requests for your files.',
+  },
+  {
+    question: 'Does this work offline?',
+    answer: 'Yes. After the page loads, compression runs locally and does not require file uploads.',
+  },
+  {
+    question: 'Where are compressed files stored?',
+    answer: 'Only on your device when you choose to download them.',
+  },
+];
+---
+
+<Layout
+  title="Compress Image Without Uploading - Private Browser Compression"
+  description="Compress images locally in your browser with no upload. Useful for private or sensitive files."
+  faqItems={faqItems}
+>
+  <div class="container">
+
+    <section class="page-hero">
+      <h1>Compress Images Without Uploading</h1>
+      <p class="lead">
+        Files are processed locally in your browser. They are not uploaded or stored.
+      </p>
+    </section>
+
+    <!-- Extra prominent privacy badge for this specific page -->
+    <div class="privacy-hero-badge">
+      <div class="privacy-hero-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L4 6v6.5C4 18.5 8.5 23.5 14 25.5c5.5-2 10-7 10-13V6L14 2z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M9.5 13.5l3 3 6-6" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="privacy-hero-text">
+        <strong>Zero server contact.</strong>
+        <span>Compression runs with built-in browser APIs. You can verify this in Network tab.</span>
+      </div>
+    </div>
+
+    <ImageCompressor
+      preset={{
+        quality: 0.82,
+        label: 'Private — processed on your device only',
+      }}
+    />
+
+    <section class="section">
+      <p class="section-title">What "no upload" actually means</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div class="step-content">
+            <h3>Your file stays in browser memory</h3>
+            <p>Selected files are read with the File API. Compression happens in local browser memory.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div class="step-content">
+            <h3>Canvas API does the work locally</h3>
+            <p>The browser re-encodes your image on an internal canvas without sending data to a server.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div class="step-content">
+            <h3>Download writes directly to your disk</h3>
+            <p>After compression, you download the result directly from your browser session.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy audit table -->
+    <section class="audit-section section">
+      <p class="section-title">Privacy audit</p>
+      <div class="audit-table">
+        <div class="audit-row">
+          <div class="audit-label">Images uploaded to servers</div>
+          <div class="audit-val audit-val--no">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-label="No"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Never
+          </div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-label">Analytics or tracking</div>
+          <div class="audit-val audit-val--no">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-label="No"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            None
+          </div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-label">Account or login required</div>
+          <div class="audit-val audit-val--no">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-label="No"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            No
+          </div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-label">Works offline</div>
+          <div class="audit-val audit-val--yes">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-label="Yes"><path d="M2.5 7l3.5 3.5L11.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Yes (after page loads)
+          </div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-label">Compression engine</div>
+          <div class="audit-val audit-val--yes">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-label="Yes"><path d="M2.5 7l3.5 3.5L11.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Browser Canvas API (built-in)
+          </div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-label">Cost</div>
+          <div class="audit-val audit-val--yes">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-label="Yes"><path d="M2.5 7l3.5 3.5L11.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Free
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <p class="section-title">FAQ</p>
+      <div class="faq-item">
+        <p class="faq-q">How can I verify no upload happens?</p>
+        <p class="faq-a">Open Developer Tools, then watch the Network tab while compressing. No upload request is made for your file.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Does this work if I have sensitive files?</p>
+        <p class="faq-a">Yes. This workflow avoids server upload by processing locally in your browser.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Where are compressed files stored?</p>
+        <p class="faq-a">Only on your device after you click Download.</p>
+      </div>
+    </section>
+
+    <div class="back-link-row">
+      <a href="/" class="uc-link" style="display:inline-flex;width:auto;">← Back to Image Compressor</a>
+    </div>
+
+  </div>
+</Layout>
+
+<style>
+.back-link-row { margin: 2rem 0; }
+
+/* Privacy hero */
+.privacy-hero-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--green-light);
+  border: 1.5px solid color-mix(in srgb, var(--green) 35%, transparent);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.privacy-hero-icon { flex-shrink: 0; }
+
+.privacy-hero-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.privacy-hero-text strong {
+  display: block;
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+  color: var(--green);
+}
+
+.privacy-hero-text span { color: var(--ink-muted); }
+
+/* Audit table */
+.audit-table {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.audit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+}
+
+.audit-row:last-child { border-bottom: none; }
+
+.audit-label {
+  font-size: 0.875rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.audit-val {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.audit-val--yes { color: var(--green); }
+.audit-val--no  { color: var(--red); }
+
+@media (max-width: 500px) {
+  .audit-row { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+}
+</style>

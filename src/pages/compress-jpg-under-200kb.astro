@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageCompressor from '../components/ImageCompressor.astro';
+
+const faqItems = [
+  {
+    question: 'Will dimensions change to hit 200KB?',
+    answer: 'Only when needed. The tool first adjusts quality, then scales dimensions if required to reach the target.',
+  },
+  {
+    question: 'Can I use this for form upload limits?',
+    answer: 'Yes. It is designed for strict limits like 200KB photo upload requirements.',
+  },
+  {
+    question: 'Does JPG input stay JPG?',
+    answer: 'Yes. JPEG input is exported as JPEG output.',
+  },
+];
+---
+
+<Layout
+  title="Compress JPG Under 200KB - JPEG Size Reducer"
+  description="Reduce JPG size to 200KB for forms, portals, and web uploads. Fast browser-based JPEG compression."
+  faqItems={faqItems}
+>
+  <div class="container">
+
+    <section class="page-hero">
+      <h1>Compress JPG Under 200KB</h1>
+      <p class="lead">
+        Compress JPEG files to fit strict 200KB limits.
+        Useful for forms, profiles, and upload portals.
+      </p>
+    </section>
+
+    <ImageCompressor
+      preset={{
+        targetKB: 200,
+        label: 'Target: under 200KB',
+        note: 'Aggressive compression for web, forms, and document uploads'
+      }}
+    />
+
+    <section class="info-callout">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M8 7v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="8" cy="5" r="0.8" fill="currentColor"/>
+      </svg>
+      <p>At 200KB, larger images may be scaled down to meet the target. The tool always finds the best quality possible within the size limit.</p>
+    </section>
+
+    <section class="section">
+      <p class="section-title">Why 200KB?</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Web performance (Core Web Vitals)</h3>
+            <p>Smaller images load faster and reduce page weight on slower networks.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Government and institutional forms</h3>
+            <p>Many portals enforce a hard 200KB upload cap for ID and profile photos.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>WordPress and CMS optimization</h3>
+            <p>A lighter image library improves load speed across posts and pages.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Mobile app assets</h3>
+            <p>Useful for app screenshots and small assets that must stay under strict limits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <p class="section-title">FAQ</p>
+      <div class="faq-item">
+        <p class="faq-q">Will the image dimensions change?</p>
+        <p class="faq-a">Only if needed. Quality is adjusted first, then dimensions are reduced when required.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I compress a PNG to under 200KB?</p>
+        <p class="faq-a">Yes. PNG can be compressed too, but output format depends on transparency and browser support.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">My original image is already under 200KB — what happens?</p>
+        <p class="faq-a">The tool still processes it, but size change may be small if the file is already optimized.</p>
+      </div>
+    </section>
+
+    <div class="back-link-row">
+      <a href="/" class="uc-link" style="display:inline-flex;width:auto;">← Back to Image Compressor</a>
+    </div>
+
+  </div>
+</Layout>
+
+<style>
+.back-link-row { margin: 2rem 0; }
+
+.info-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  color: #92400E;
+}
+
+.info-callout svg { flex-shrink: 0; margin-top: 2px; color: #D97706; }
+
+.info-callout p {
+  font-size: 0.875rem;
+  color: #92400E;
+  margin: 0;
+  line-height: 1.5;
+}
+</style>

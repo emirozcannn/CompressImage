@@ -1,0 +1,131 @@
+---
+import '../styles/global.css';
+import { OG_IMAGE_PATH, SITE_NAME, toAbsoluteUrl } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  faqItems?: Array<{ question: string; answer: string }>;
+}
+
+const { title, description, canonicalPath, faqItems = [] } = Astro.props;
+const canonicalUrl = toAbsoluteUrl(canonicalPath ?? Astro.url.pathname);
+const ogImage = toAbsoluteUrl(OG_IMAGE_PATH);
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: SITE_NAME,
+  url: toAbsoluteUrl('/'),
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  featureList: [
+    'Client-side image compression',
+    'No file upload required',
+    'JPEG, PNG, WebP support',
+    'Batch compression up to 5 files',
+  ],
+};
+
+const faqSchema =
+  faqItems.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      }
+    : null;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+
+  <!-- Robots / Indexing -->
+  <meta name="robots" content="index, follow" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+</head>
+
+<body>
+  <div class="site-wrap">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="logo">
+          <img src="/logo.svg" alt="Compress Image Online" />
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/compress-image-for-whatsapp">WhatsApp</a>
+          <a href="/compress-image-for-email">Email</a>
+          <a href="/reduce-image-size-under-1mb">Under 1MB</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/compress-image-for-whatsapp">Compress for WhatsApp</a>
+          <a href="/reduce-image-size-under-1mb">Under 1MB</a>
+          <a href="/reduce-image-size-under-500kb">Under 500KB</a>
+          <a href="/compress-image-for-email">For Email</a>
+          <a href="/compress-jpg-under-200kb">JPG under 200KB</a>
+          <a href="/compress-image-without-uploading">Private Compression</a>
+          <a href="/privacy">Privacy</a>
+        </div>
+        <p class="footer-copy">
+          © {new Date().getFullYear()} {SITE_NAME} - Files are processed locally in your browser. They are not uploaded or stored.
+        </p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

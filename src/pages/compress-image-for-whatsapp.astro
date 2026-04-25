@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageCompressor from '../components/ImageCompressor.astro';
+
+const faqItems = [
+  {
+    question: 'What image size works best for WhatsApp?',
+    answer: 'Around 500KB is a practical target for fast sharing with good quality.',
+  },
+  {
+    question: 'Does this work for WhatsApp Business?',
+    answer: 'Yes. Output files are standard image files that work in WhatsApp and WhatsApp Business.',
+  },
+  {
+    question: 'Are files uploaded during compression?',
+    answer: 'No. Files are processed locally in your browser. They are not uploaded or stored.',
+  },
+];
+---
+
+<Layout
+  title="Compress Image for WhatsApp - Reduce Photo Size to 500KB"
+  description="Compress photos for WhatsApp to around 500KB for faster sharing and less quality loss from app-side compression."
+  faqItems={faqItems}
+>
+  <div class="container">
+
+    <section class="page-hero">
+      <h1>Compress Images for WhatsApp</h1>
+      <p class="lead">
+        Compress images before sending on WhatsApp.
+        Target around 500KB for fast delivery and cleaner results.
+      </p>
+    </section>
+
+    <ImageCompressor
+      preset={{
+        targetKB: 500,
+        label: 'Target: under 500KB (WhatsApp optimized)',
+        note: 'Optimized for fast WhatsApp delivery'
+      }}
+    />
+
+    <section class="section">
+      <p class="section-title">Why compress images for WhatsApp?</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>WhatsApp compresses images automatically — but poorly</h3>
+            <p>WhatsApp applies its own compression when you send photos, often degrading quality unpredictably. Compressing first gives you control over the output.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Faster to send on mobile data</h3>
+            <p>Smaller images upload and download faster, especially on slower connections or when sending to contacts in low-coverage areas.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Keep group chats lighter</h3>
+            <p>Smaller images use less data and less storage for everyone in the chat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <p class="section-title">WhatsApp Image FAQ</p>
+      <div class="faq-item">
+        <p class="faq-q">What's the ideal image size for WhatsApp?</p>
+        <p class="faq-a">A 500KB target is a practical balance for speed and quality in most chats.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Will compressed images look bad on WhatsApp?</p>
+        <p class="faq-a">Usually no. In Balanced mode, images remain clear for phone screens while being much smaller.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Does this work for WhatsApp Business too?</p>
+        <p class="faq-a">Yes. Files are standard JPEG/WebP/PNG outputs depending on input and browser support.</p>
+      </div>
+    </section>
+
+    <div class="back-link-row">
+      <a href="/" class="uc-link" style="display:inline-flex;width:auto;">
+        ← Back to Image Compressor
+      </a>
+    </div>
+
+  </div>
+</Layout>
+
+<style>
+.back-link-row { margin: 2rem 0; }
+</style>

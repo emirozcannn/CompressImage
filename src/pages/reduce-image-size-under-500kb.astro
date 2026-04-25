@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageCompressor from '../components/ImageCompressor.astro';
+
+const faqItems = [
+  {
+    question: 'How does the 500KB target work?',
+    answer: 'The compressor searches for the best quality under 500KB and scales dimensions only when needed.',
+  },
+  {
+    question: 'Can PNG and WebP be compressed too?',
+    answer: 'Yes. Output format is chosen to preserve transparency when possible.',
+  },
+  {
+    question: 'Can every image hit 500KB exactly?',
+    answer: 'Most images can. For complex images, the tool gets as close as possible while keeping practical quality.',
+  },
+];
+---
+
+<Layout
+  title="Reduce Image Size Under 500KB - Free Browser Tool"
+  description="Compress images below 500KB for web uploads and social posts. Local browser processing with no file upload."
+  faqItems={faqItems}
+>
+  <div class="container">
+
+    <section class="page-hero">
+      <h1>Reduce Image Size Under 500KB</h1>
+      <p class="lead">
+        Compress photos and graphics to under 500KB.
+        Great for websites, social media, and file-restricted uploads.
+      </p>
+    </section>
+
+    <ImageCompressor
+      preset={{
+        targetKB: 500,
+        label: 'Target: under 500KB',
+      }}
+    />
+
+    <section class="section">
+      <p class="section-title">Common uses for under-500KB images</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>E-commerce product images</h3>
+            <p>Product pages load faster when image payload is kept small.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>Social media sharing</h3>
+            <p>Pre-compressing helps keep cleaner results after social platform re-compression.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">→</span>
+          <div class="step-content">
+            <h3>CV and job application portals</h3>
+            <p>Many job portals set strict image upload caps around 500KB.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <p class="section-title">FAQ</p>
+      <div class="faq-item">
+        <p class="faq-q">How does the 500KB target work?</p>
+        <p class="faq-a">The tool finds the highest usable quality under 500KB and scales dimensions only if needed.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I compress PNG images to under 500KB?</p>
+        <p class="faq-a">Yes. PNG and WebP are supported, with transparency preserved when possible.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Is 500KB always achievable?</p>
+        <p class="faq-a">Most images can reach 500KB. Complex files are compressed as close as possible with usable quality.</p>
+      </div>
+    </section>
+
+    <div class="back-link-row">
+      <a href="/" class="uc-link" style="display:inline-flex;width:auto;">← Back to Image Compressor</a>
+    </div>
+
+  </div>
+</Layout>
+
+<style>
+.back-link-row { margin: 2rem 0; }
+</style>
